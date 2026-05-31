@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF to Word Free - Extract Text from PDF Online | SmartPDFKit</title>
+  <meta name="description" content="Extract text from PDF and download as a text document online for free. No signup needed. SmartPDFKit.">
+  <meta name="keywords" content="pdf to word, pdf to text, extract text from pdf, pdf text extractor, smartpdfkit">
+  <meta name="author" content="SmartPDFKit">
+  <meta name="robots" content="index, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --bg: #f5f3ff; --accent: #6366f1; --accent2: #4f46e5; --text: #1a1a2e; --muted: #6b7280; --border: #e2e8f0; --green: #10b981; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    header { background: white; border-bottom: 2px solid var(--border); padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+    .back-btn { display: flex; align-items: center; gap: 6px; border: 2px solid #4f46e5; color: #4f46e5; background: white; padding: 8px 16px; border-radius: 10px; text-decoration: none; font-size: 0.88rem; font-weight: 700; font-family: 'Syne', sans-serif; transition: all 0.2s; }
+    .back-btn:hover { background: #4f46e5; color: white; }
+    .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: #4f46e5; text-decoration: none; text-align: right; line-height: 1.2; text-transform: uppercase; }
+    .hero { text-align: center; padding: 40px 24px 20px; background: linear-gradient(180deg, #ede9fe 0%, var(--bg) 100%); }
+    .hero-icon { font-size: 3rem; margin-bottom: 12px; }
+    .hero h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: 8px; }
+    .hero h1 em { font-style: normal; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { font-size: 0.95rem; color: var(--muted); max-width: 440px; margin: 0 auto; line-height: 1.6; }
+    .ad-space { max-width: 700px; margin: 20px auto; padding: 0 20px; text-align: center; }
+    .ad-label { font-size: 0.7rem; color: #bbb; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px; }
+    .ad-placeholder { background: #f8faff; border: 1px dashed #c4b5fd; border-radius: 8px; padding: 20px; font-size: 0.8rem; color: #bbb; min-height: 90px; display: flex; align-items: center; justify-content: center; }
+    .tool-wrapper { max-width: 700px; margin: 0 auto; padding: 10px 20px 60px; }
+    .upload-area { background: white; border: 2.5px dashed #c4b5fd; border-radius: 20px; padding: 40px 24px; text-align: center; margin-bottom: 20px; transition: all 0.2s; }
+    .upload-area.dragover { border-color: var(--accent); background: #ede9fe; }
+    .upload-area-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .upload-area h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 6px; }
+    .upload-area p { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; }
+    .choose-btn { display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; border: none; padding: 12px 28px; border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+    .file-info-box { background: white; border: 2px solid var(--border); border-radius: 16px; padding: 16px 20px; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+    .file-info-icon { font-size: 2rem; flex-shrink: 0; }
+    .file-info-details { flex: 1; }
+    .file-info-name { font-weight: 700; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .file-info-size { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .file-change { background: #f5f2ee; border: none; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; font-family: 'DM Sans', sans-serif; color: var(--muted); }
+    .status { text-align: center; font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; min-height: 24px; }
+    .status.success { color: var(--green); font-weight: 600; }
+    .status.error { color: #ef4444; font-weight: 600; }
+    .extract-btn { width: 100%; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; border: none; padding: 16px; border-radius: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; margin-bottom: 12px; transition: opacity 0.2s; }
+    .extract-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .extract-btn:not(:disabled):hover { opacity: 0.9; }
+    /* TEXT PREVIEW */
+    .text-preview-box { background: white; border: 2px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 16px; display: none; }
+    .text-preview-box h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+    .copy-btn { background: var(--accent); color: white; border: none; padding: 6px 14px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+    .text-content { background: #f8f7ff; border: 1px solid #e2e0ff; border-radius: 10px; padding: 14px; font-size: 0.82rem; color: var(--muted); line-height: 1.7; max-height: 300px; overflow-y: auto; white-space: pre-wrap; font-family: monospace; }
+    .download-row { display: flex; gap: 10px; margin-bottom: 20px; }
+    .download-btn { flex: 1; background: var(--green); color: white; border: none; padding: 14px; border-radius: 14px; font-size: 0.9rem; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; display: none; text-decoration: none; text-align: center; }
+    .download-btn:hover { opacity: 0.9; }
+    .info-box { background: white; border: 2px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+    .info-box h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 12px; }
+    .info-item { display: flex; gap: 10px; margin-bottom: 10px; font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+    .info-item:last-child { margin-bottom: 0; }
+    .howto { background: white; border: 2px solid var(--border); border-radius: 20px; padding: 24px; }
+    .howto h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 16px; }
+    .step { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
+    .step:last-child { margin-bottom: 0; }
+    .step-num { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; }
+    .step-text { font-size: 0.88rem; color: var(--muted); line-height: 1.5; padding-top: 4px; }
+    footer { background: #1a1a2e; color: white; text-align: center; padding: 24px; margin-top: 40px; }
+    footer p { font-size: 0.84rem; opacity: 0.7; }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.82rem; }
+    .footer-links a:hover { color: white; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="back-btn">← BACK</a>
+    <a href="index.html" class="logo">Smart PDF<br>Kit</a>
+  </header>
+  <div class="hero">
+    <div class="hero-icon">📝</div>
+    <h1>PDF to <em>Word</em></h1>
+    <p>Extract all text from your PDF and download as a text document. Fast and free!</p>
+  </div>
+  <div class="ad-space"><div class="ad-label">Advertisement</div><div class="ad-placeholder">Ad Space — Google AdSense</div></div>
+  <div class="tool-wrapper">
+    <input type="file" id="fileInput" accept="application/pdf" style="display:none" onchange="loadFile(this.files[0]); this.value='';">
+    <div class="upload-area" id="uploadArea" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+      <div class="upload-area-icon">📂</div>
+      <h3>Drop PDF file here</h3>
+      <p>or click button below to choose your PDF</p>
+      <button class="choose-btn" onclick="document.getElementById('fileInput').click()">📁 Choose PDF File</button>
+    </div>
+    <div class="file-info-box" id="fileInfoBox" style="display:none;">
+      <div class="file-info-icon">📄</div>
+      <div class="file-info-details">
+        <div class="file-info-name" id="fileName"></div>
+        <div class="file-info-size" id="fileSize"></div>
+      </div>
+      <button class="file-change" onclick="document.getElementById('fileInput').click()">Change</button>
+    </div>
+    <div class="status" id="status"></div>
+    <button class="extract-btn" id="extractBtn" onclick="extractText()" disabled>📝 Extract Text from PDF</button>
+    <div class="text-preview-box" id="textPreviewBox">
+      <h3>📄 Extracted Text <button class="copy-btn" onclick="copyText()">Copy All</button></h3>
+      <div class="text-content" id="textContent"></div>
+    </div>
+    <div class="download-row">
+      <a class="download-btn" id="downloadTxt">⬇️ Download as .TXT</a>
+      <a class="download-btn" id="downloadDoc">⬇️ Download as .DOC</a>
+    </div>
+    <div class="info-box">
+      <h3>ℹ️ About PDF to Word</h3>
+      <div class="info-item"><span>🔒</span><span>Files processed in your browser — never uploaded to any server.</span></div>
+      <div class="info-item"><span>📝</span><span>Extracts all readable text from your PDF pages.</span></div>
+      <div class="info-item"><span>📄</span><span>Download as .TXT or .DOC file — open in any text editor or Word.</span></div>
+      <div class="info-item"><span>⚠️</span><span>Scanned PDFs (images) may not have extractable text. Works best with digital PDFs.</span></div>
+    </div>
+    <div class="howto">
+      <h3>How to Convert PDF to Word</h3>
+      <div class="step"><div class="step-num">1</div><div class="step-text">Click "Choose PDF File" and select your PDF.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Click "Extract Text from PDF".</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Preview the extracted text on screen.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">Download as .TXT or .DOC file.</div></div>
+    </div>
+  </div>
+  <div class="ad-space" style="margin-bottom:40px;"><div class="ad-label">Advertisement</div><div class="ad-placeholder">Ad Space — Google AdSense</div></div>
+  <footer>
+    <p>© 2026 SmartPDFKit — All tools are completely free.</p>
+    <div class="footer-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="disclaimer.html">Disclaimer</a></div>
+  </footer>
+  <script>
+    let originalFile = null;
+    let extractedText = '';
+
+    function handleDragOver(e) { e.preventDefault(); document.getElementById('uploadArea').classList.add('dragover'); }
+    function handleDragLeave() { document.getElementById('uploadArea').classList.remove('dragover'); }
+    function handleDrop(e) { e.preventDefault(); document.getElementById('uploadArea').classList.remove('dragover'); const f = e.dataTransfer.files[0]; if (f && f.type === 'application/pdf') loadFile(f); }
+
+    function loadFile(file) {
+      if (!file) return;
+      originalFile = file;
+      document.getElementById('fileName').textContent = file.name;
+      document.getElementById('fileSize').textContent = 'Size: ' + (file.size > 1024*1024 ? (file.size/1024/1024).toFixed(2)+' MB' : (file.size/1024).toFixed(1)+' KB');
+      document.getElementById('fileInfoBox').style.display = 'flex';
+      document.getElementById('extractBtn').disabled = false;
+      document.getElementById('textPreviewBox').style.display = 'none';
+      document.getElementById('downloadTxt').style.display = 'none';
+      document.getElementById('downloadDoc').style.display = 'none';
+      document.getElementById('status').textContent = '';
+    }
+
+    async function extractText() {
+      if (!originalFile) return;
+      const btn = document.getElementById('extractBtn');
+      const status = document.getElementById('status');
+      btn.disabled = true; btn.textContent = '⏳ Extracting text...';
+      status.textContent = 'Loading PDF...'; status.className = 'status';
+      extractedText = '';
+      try {
+        if (typeof pdfjsLib === 'undefined') {
+          const script = document.createElement('script');
+          script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+          document.head.appendChild(script);
+          await new Promise(r => script.onload = r);
+        }
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        const arrayBuffer = await originalFile.arrayBuffer();
+        const pdfDoc = await pdfjsLib.getDocument({ data: new Uint8Array(arrayBuffer) }).promise;
+        const totalPages = pdfDoc.numPages;
+
+        for (let i = 1; i <= totalPages; i++) {
+          status.textContent = 'Extracting page ' + i + ' of ' + totalPages + '...';
+          const page = await pdfDoc.getPage(i);
+          const textContent = await page.getTextContent();
+          const pageText = textContent.items.map(item => item.str).join(' ');
+          extractedText += '--- Page ' + i + ' ---\n' + pageText + '\n\n';
+        }
+
+        if (extractedText.trim().length === 0) {
+          status.textContent = '⚠️ No text found. This may be a scanned PDF (image-based).';
+          status.className = 'status error';
+          btn.disabled = false; btn.textContent = '📝 Extract Text from PDF';
+          return;
+        }
+
+        document.getElementById('textContent').textContent = extractedText;
+        document.getElementById('textPreviewBox').style.display = 'block';
+
+        // TXT download
+        const txtBlob = new Blob([extractedText], { type: 'text/plain' });
+        const txtUrl = URL.createObjectURL(txtBlob);
+        const dlTxt = document.getElementById('downloadTxt');
+        dlTxt.href = txtUrl; dlTxt.download = 'extracted-smartpdfkit.txt'; dlTxt.style.display = 'block';
+
+        // DOC download
+        const docContent = '<html><body><pre style="font-family:Arial;font-size:12pt;line-height:1.6;">' + extractedText.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</pre></body></html>';
+        const docBlob = new Blob([docContent], { type: 'application/msword' });
+        const docUrl = URL.createObjectURL(docBlob);
+        const dlDoc = document.getElementById('downloadDoc');
+        dlDoc.href = docUrl; dlDoc.download = 'extracted-smartpdfkit.doc'; dlDoc.style.display = 'block';
+
+        const wordCount = extractedText.split(/\s+/).filter(w => w).length;
+        status.textContent = '✅ Text extracted! ' + totalPages + ' pages, ~' + wordCount + ' words. Download below.';
+        status.className = 'status success';
+
+      } catch(err) {
+        status.textContent = '❌ Error extracting text. Please try again.';
+        status.className = 'status error';
+      }
+      btn.disabled = false; btn.textContent = '📝 Extract Text from PDF';
+    }
+
+    function copyText() {
+      navigator.clipboard.writeText(extractedText).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        btn.textContent = '✅ Copied!';
+        setTimeout(() => btn.textContent = 'Copy All', 2000);
+      });
+    }
+  </script>
+</body>
+</html>

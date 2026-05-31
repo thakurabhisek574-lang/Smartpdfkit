@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compress PDF Free - Reduce PDF Size Online | SmartPDFKit</title>
+  <meta name="description" content="Compress PDF file size online for free. Reduce PDF size without losing quality. No signup needed. SmartPDFKit.">
+  <meta name="keywords" content="compress pdf, reduce pdf size, pdf compressor free, shrink pdf, pdf size reducer, smartpdfkit">
+  <meta name="author" content="SmartPDFKit">
+  <meta name="robots" content="index, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #fffbf0; --card: #ffffff; --accent: #f59e0b; --accent2: #d97706;
+      --text: #1a1a2e; --muted: #6b7280; --border: #e2e8f0;
+      --shadow: 0 4px 24px rgba(245,158,11,0.10); --green: #10b981;
+    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    header { background: white; border-bottom: 2px solid var(--border); padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(245,158,11,0.07); }
+    .back-btn { display: flex; align-items: center; gap: 6px; border: 2px solid #4f46e5; color: #4f46e5; background: white; padding: 8px 16px; border-radius: 10px; text-decoration: none; font-size: 0.88rem; font-weight: 700; font-family: 'Syne', sans-serif; transition: all 0.2s; }
+    .back-btn:hover { background: #4f46e5; color: white; }
+    .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: #4f46e5; text-decoration: none; text-align: right; line-height: 1.2; text-transform: uppercase; }
+
+    .hero { text-align: center; padding: 40px 24px 20px; background: linear-gradient(180deg, #fef3c7 0%, var(--bg) 100%); }
+    .hero-icon { font-size: 3rem; margin-bottom: 12px; }
+    .hero h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: 8px; }
+    .hero h1 em { font-style: normal; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { font-size: 0.95rem; color: var(--muted); max-width: 440px; margin: 0 auto; line-height: 1.6; }
+
+    .ad-space { max-width: 700px; margin: 20px auto; padding: 0 20px; text-align: center; }
+    .ad-label { font-size: 0.7rem; color: #bbb; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px; }
+    .ad-placeholder { background: #f8faff; border: 1px dashed #fde68a; border-radius: 8px; padding: 20px; font-size: 0.8rem; color: #bbb; min-height: 90px; display: flex; align-items: center; justify-content: center; }
+
+    .tool-wrapper { max-width: 700px; margin: 0 auto; padding: 10px 20px 60px; }
+
+    .upload-area { background: white; border: 2.5px dashed #fde68a; border-radius: 20px; padding: 40px 24px; text-align: center; margin-bottom: 20px; transition: all 0.2s; }
+    .upload-area.dragover { border-color: var(--accent); background: #fffbeb; }
+    .upload-area-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .upload-area h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 6px; }
+    .upload-area p { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; }
+    .choose-btn { display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; border: none; padding: 12px 28px; border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+
+    .file-info-box { background: white; border: 2px solid var(--border); border-radius: 16px; padding: 18px 20px; margin-bottom: 16px; display: flex; align-items: center; gap: 14px; }
+    .file-info-icon { font-size: 2rem; flex-shrink: 0; }
+    .file-info-details { flex: 1; }
+    .file-info-name { font-weight: 700; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px; }
+    .file-info-size { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+    .file-change { background: #f5f2ee; border: none; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; font-family: 'DM Sans', sans-serif; color: var(--muted); }
+
+    .options-box { background: white; border: 2px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+    .options-box h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; }
+    .options-desc { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; }
+    .level-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .level-btn { background: #f5f2ee; border: 2px solid var(--border); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: all 0.15s; }
+    .level-btn.active { background: #fffbeb; border-color: var(--accent); }
+    .level-btn:hover { border-color: var(--accent); }
+    .level-icon { font-size: 1.4rem; margin-bottom: 4px; }
+    .level-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.85rem; }
+    .level-desc { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+    .level-btn.active .level-desc { color: var(--accent); }
+
+    .progress-box { background: white; border: 2px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 16px; display: none; }
+    .progress-label { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; text-align: center; }
+    .progress-bar-wrap { background: #f5f2ee; border-radius: 100px; height: 10px; overflow: hidden; }
+    .progress-bar { background: var(--accent); height: 100%; border-radius: 100px; width: 0%; transition: width 0.3s; }
+
+    .result-box { background: #fffbeb; border: 2px solid #fde68a; border-radius: 16px; padding: 20px; margin-bottom: 16px; display: none; }
+    .result-box h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 14px; }
+    .result-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-item { text-align: center; }
+    .stat-value { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--accent); }
+    .stat-label { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+    .stat-item.saved .stat-value { color: var(--green); }
+
+    .status { text-align: center; font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; min-height: 24px; }
+    .status.success { color: var(--green); font-weight: 600; }
+    .status.error { color: #ef4444; font-weight: 600; }
+
+    .compress-btn { width: 100%; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; border: none; padding: 16px; border-radius: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; margin-bottom: 12px; transition: opacity 0.2s; }
+    .compress-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .compress-btn:not(:disabled):hover { opacity: 0.9; }
+
+    .download-btn { width: 100%; background: var(--green); color: white; border: none; padding: 16px; border-radius: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; margin-bottom: 20px; display: none; text-decoration: none; text-align: center; }
+    .download-btn:hover { opacity: 0.9; }
+
+    .info-box { background: white; border: 2px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+    .info-box h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 12px; }
+    .info-item { display: flex; gap: 10px; margin-bottom: 10px; font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+    .info-item:last-child { margin-bottom: 0; }
+
+    .howto { background: white; border: 2px solid var(--border); border-radius: 20px; padding: 24px; }
+    .howto h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 16px; }
+    .step { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
+    .step:last-child { margin-bottom: 0; }
+    .step-num { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; }
+    .step-text { font-size: 0.88rem; color: var(--muted); line-height: 1.5; padding-top: 4px; }
+
+    footer { background: #1a1a2e; color: white; text-align: center; padding: 24px; margin-top: 40px; }
+    footer p { font-size: 0.84rem; opacity: 0.7; }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.82rem; }
+    .footer-links a:hover { color: white; }
+
+    @media (max-width: 600px) { .hero { padding: 30px 16px 16px; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="back-btn">← BACK</a>
+    <a href="index.html" class="logo">Smart PDF<br>Kit</a>
+  </header>
+
+  <div class="hero">
+    <div class="hero-icon">📦</div>
+    <h1>Compress <em>PDF</em></h1>
+    <p>Reduce your PDF file size without losing quality. Perfect for WhatsApp, email and uploading.</p>
+  </div>
+
+  <div class="ad-space">
+    <div class="ad-label">Advertisement</div>
+    <div class="ad-placeholder">Ad Space — Google AdSense</div>
+  </div>
+
+  <div class="tool-wrapper">
+
+    <input type="file" id="fileInput" accept="application/pdf" style="display:none"
+      onchange="loadFile(this.files[0]); this.value='';">
+
+    <div class="upload-area" id="uploadArea"
+      ondragover="handleDragOver(event)"
+      ondragleave="handleDragLeave(event)"
+      ondrop="handleDrop(event)">
+      <div class="upload-area-icon">📂</div>
+      <h3>Drop PDF file here</h3>
+      <p>or click button below to choose your PDF</p>
+      <button class="choose-btn" onclick="document.getElementById('fileInput').click()">
+        📁 Choose PDF File
+      </button>
+    </div>
+
+    <div class="file-info-box" id="fileInfoBox" style="display:none;">
+      <div class="file-info-icon">📄</div>
+      <div class="file-info-details">
+        <div class="file-info-name" id="fileName"></div>
+        <div class="file-info-size" id="fileSize"></div>
+      </div>
+      <button class="file-change" onclick="document.getElementById('fileInput').click()">Change</button>
+    </div>
+
+    <div class="options-box" id="optionsBox" style="display:none;">
+      <h3>⚡ Compression Level</h3>
+      <p class="options-desc">Choose how much you want to compress your PDF.</p>
+      <div class="level-grid">
+        <div class="level-btn" id="level-low" onclick="setLevel('low')">
+          <div class="level-icon">🟢</div>
+          <div class="level-name">Low</div>
+          <div class="level-desc">Best quality</div>
+        </div>
+        <div class="level-btn active" id="level-medium" onclick="setLevel('medium')">
+          <div class="level-icon">🟡</div>
+          <div class="level-name">Medium</div>
+          <div class="level-desc">Balanced</div>
+        </div>
+        <div class="level-btn" id="level-high" onclick="setLevel('high')">
+          <div class="level-icon">🔴</div>
+          <div class="level-name">High</div>
+          <div class="level-desc">Max compression</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-box" id="progressBox">
+      <div class="progress-label" id="progressLabel">Compressing...</div>
+      <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <h3>✅ Compression Complete!</h3>
+      <div class="result-stats">
+        <div class="stat-item"><div class="stat-value" id="origSize">—</div><div class="stat-label">Original</div></div>
+        <div class="stat-item"><div class="stat-value" id="newSize">—</div><div class="stat-label">New Size</div></div>
+        <div class="stat-item saved"><div class="stat-value" id="savedPct">—</div><div class="stat-label">Saved</div></div>
+      </div>
+    </div>
+
+    <div class="status" id="status"></div>
+
+    <button class="compress-btn" id="compressBtn" onclick="compressPDF()" disabled>
+      📦 Compress PDF
+    </button>
+
+    <a class="download-btn" id="downloadBtn">⬇️ Download Compressed PDF</a>
+
+    <div class="info-box">
+      <h3>ℹ️ About Compress PDF</h3>
+      <div class="info-item"><span>🔒</span><span>Files processed in your browser — never uploaded to any server. 100% private.</span></div>
+      <div class="info-item"><span>📱</span><span>Compressed PDFs are perfect for WhatsApp, email, or uploading to portals.</span></div>
+      <div class="info-item"><span>📊</span><span>Image-heavy PDFs compress more. Text-only PDFs may compress less.</span></div>
+      <div class="info-item"><span>⚡</span><span>Low = best quality, High = smallest file size. Medium is recommended for most cases.</span></div>
+    </div>
+
+    <div class="howto">
+      <h3>How to Compress PDF</h3>
+      <div class="step"><div class="step-num">1</div><div class="step-text">Click "Choose PDF File" and select your PDF.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Choose compression level — Low, Medium or High.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Click "Compress PDF" and wait for processing.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">See how much was saved and download your compressed PDF.</div></div>
+    </div>
+
+  </div>
+
+  <div class="ad-space" style="margin-bottom:40px;">
+    <div class="ad-label">Advertisement</div>
+    <div class="ad-placeholder">Ad Space — Google AdSense</div>
+  </div>
+
+  <footer>
+    <p>© 2026 SmartPDFKit — All tools are completely free.</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="disclaimer.html">Disclaimer</a>
+    </div>
+  </footer>
+
+  <script>
+    let originalFile = null;
+    let compressionLevel = 'medium';
+
+    function formatSize(bytes) {
+      if (bytes > 1024*1024) return (bytes/1024/1024).toFixed(2)+' MB';
+      return (bytes/1024).toFixed(1)+' KB';
+    }
+
+    function setLevel(level) {
+      compressionLevel = level;
+      document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('level-' + level).classList.add('active');
+    }
+
+    function handleDragOver(e) { e.preventDefault(); document.getElementById('uploadArea').classList.add('dragover'); }
+    function handleDragLeave() { document.getElementById('uploadArea').classList.remove('dragover'); }
+    function handleDrop(e) {
+      e.preventDefault();
+      document.getElementById('uploadArea').classList.remove('dragover');
+      const f = e.dataTransfer.files[0];
+      if (f && f.type === 'application/pdf') loadFile(f);
+    }
+
+    function loadFile(file) {
+      if (!file) return;
+      originalFile = file;
+      document.getElementById('fileName').textContent = file.name;
+      document.getElementById('fileSize').textContent = 'Size: ' + formatSize(file.size);
+      document.getElementById('fileInfoBox').style.display = 'flex';
+      document.getElementById('optionsBox').style.display = 'block';
+      document.getElementById('compressBtn').disabled = false;
+      document.getElementById('resultBox').style.display = 'none';
+      document.getElementById('downloadBtn').style.display = 'none';
+      document.getElementById('status').textContent = '';
+      document.getElementById('progressBox').style.display = 'none';
+    }
+
+    function setProgress(pct, label) {
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('progressLabel').textContent = label;
+    }
+
+    async function compressPDF() {
+      if (!originalFile) return;
+      const btn = document.getElementById('compressBtn');
+      const status = document.getElementById('status');
+      btn.disabled = true;
+      btn.textContent = '⏳ Compressing...';
+      document.getElementById('progressBox').style.display = 'block';
+      document.getElementById('resultBox').style.display = 'none';
+      document.getElementById('downloadBtn').style.display = 'none';
+
+      try {
+        const qualityMap = { low: 0.85, medium: 0.6, high: 0.35 };
+        const scaleMap = { low: 1.2, medium: 1.0, high: 0.9 };
+        const quality = qualityMap[compressionLevel];
+        const scale = scaleMap[compressionLevel];
+
+        setProgress(10, 'Loading PDF...');
+
+        if (typeof pdfjsLib === 'undefined') {
+          const script = document.createElement('script');
+          script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+          document.head.appendChild(script);
+          await new Promise(r => script.onload = r);
+        }
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+        setProgress(20, 'Reading pages...');
+        const arrayBuffer = await originalFile.arrayBuffer();
+        const pdfJsDoc = await pdfjsLib.getDocument({ data: new Uint8Array(arrayBuffer) }).promise;
+        const totalPages = pdfJsDoc.numPages;
+
+        const { PDFDocument } = PDFLib;
+        const newPdf = await PDFDocument.create();
+
+        for (let i = 1; i <= totalPages; i++) {
+          const pct = 20 + Math.round((i/totalPages)*65);
+          setProgress(pct, 'Processing page ' + i + ' of ' + totalPages + '...');
+          const page = await pdfJsDoc.getPage(i);
+          const viewport = page.getViewport({ scale });
+          const canvas = document.createElement('canvas');
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+          const imgDataUrl = canvas.toDataURL('image/jpeg', quality);
+          const imgBytes = Uint8Array.from(atob(imgDataUrl.split(',')[1]), c => c.charCodeAt(0));
+          const jpgImg = await newPdf.embedJpg(imgBytes);
+          const newPage = newPdf.addPage([viewport.width, viewport.height]);
+          newPage.drawImage(jpgImg, { x: 0, y: 0, width: viewport.width, height: viewport.height });
+        }
+
+        setProgress(90, 'Saving...');
+        const compressedBytes = await newPdf.save();
+        const savedPct = Math.max(0, Math.round((1 - compressedBytes.length/originalFile.size)*100));
+
+        setProgress(100, 'Done!');
+        document.getElementById('origSize').textContent = formatSize(originalFile.size);
+        document.getElementById('newSize').textContent = formatSize(compressedBytes.length);
+        document.getElementById('savedPct').textContent = savedPct + '%';
+        document.getElementById('resultBox').style.display = 'block';
+
+        const blob = new Blob([compressedBytes], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const dlBtn = document.getElementById('downloadBtn');
+        dlBtn.href = url;
+        dlBtn.download = 'compressed-smartpdfkit.pdf';
+        dlBtn.style.display = 'block';
+
+        status.textContent = '✅ ' + savedPct + '% size reduced! Download below.';
+        status.className = 'status success';
+
+      } catch (err) {
+        status.textContent = '❌ Error compressing. Please try again.';
+        status.className = 'status error';
+        document.getElementById('progressBox').style.display = 'none';
+      }
+      btn.disabled = false;
+      btn.textContent = '📦 Compress PDF';
+    }
+  </script>
+</body>
+</html>

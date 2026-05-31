@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - SmartPDFKit</title>
+  <meta name="description" content="Learn about SmartPDFKit - our mission to provide free, fast, and secure PDF tools online. No signup, no hidden charges, 100% free.">
+  <meta name="keywords" content="about smartpdfkit, free pdf tools website, online pdf tools about">
+  <meta name="author" content="SmartPDFKit">
+  <meta name="robots" content="index, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --bg: #f0f4ff; --accent: #4f46e5; --accent2: #7c3aed; --text: #1a1a2e; --muted: #6b7280; --border: #e2e8f0; --green: #10b981; --shadow: 0 4px 24px rgba(79,70,229,0.10); }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    header { background: white; border-bottom: 2px solid var(--border); padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(79,70,229,0.07); }
+    .back-btn { display: flex; align-items: center; gap: 6px; border: 2px solid #4f46e5; color: #4f46e5; background: white; padding: 8px 16px; border-radius: 10px; text-decoration: none; font-size: 0.88rem; font-weight: 700; font-family: 'Syne', sans-serif; transition: all 0.2s; }
+    .back-btn:hover { background: #4f46e5; color: white; }
+    .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: #4f46e5; text-decoration: none; text-align: right; line-height: 1.2; text-transform: uppercase; }
+    .hero { text-align: center; padding: 50px 24px 30px; background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 100%); }
+    .hero-icon { font-size: 3rem; margin-bottom: 12px; }
+    .hero h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.8rem, 5vw, 2.8rem); margin-bottom: 12px; }
+    .hero h1 em { font-style: normal; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { font-size: 1rem; color: var(--muted); max-width: 500px; margin: 0 auto; font-weight: 300; line-height: 1.7; }
+    .ad-space { max-width: 800px; margin: 20px auto; padding: 0 20px; text-align: center; }
+    .ad-label { font-size: 0.7rem; color: #bbb; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px; }
+    .ad-placeholder { background: #f8faff; border: 1px dashed #c7d2fe; border-radius: 8px; padding: 20px; font-size: 0.8rem; color: #bbb; min-height: 90px; display: flex; align-items: center; justify-content: center; }
+    .content { max-width: 800px; margin: 0 auto; padding: 10px 20px 60px; }
+
+    /* MISSION */
+    .mission-box { background: white; border: 2px solid var(--border); border-radius: 20px; padding: 32px; margin-bottom: 20px; position: relative; overflow: hidden; }
+    .mission-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 20px 20px 0 0; }
+    .mission-box h2 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; margin-bottom: 14px; }
+    .mission-box p { font-size: 0.9rem; color: var(--muted); line-height: 1.8; margin-bottom: 12px; }
+    .mission-box p:last-child { margin-bottom: 0; }
+
+    /* STATS */
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+    .stat-card { background: white; border: 2px solid var(--border); border-radius: 16px; padding: 20px 16px; text-align: center; }
+    .stat-value { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.6rem; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 4px; }
+    .stat-label { font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
+
+    /* FEATURES */
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .feature-card { background: white; border: 2px solid var(--border); border-radius: 16px; padding: 22px 18px; transition: all 0.2s; }
+    .feature-card:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-2px); }
+    .feature-icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .feature-card h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; }
+    .feature-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+
+    /* TOOLS LIST */
+    .tools-box { background: white; border: 2px solid var(--border); border-radius: 20px; padding: 28px; margin-bottom: 20px; }
+    .tools-box h2 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; margin-bottom: 16px; }
+    .tools-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+    .tool-item { display: flex; align-items: center; gap: 10px; background: #f0f4ff; border-radius: 10px; padding: 10px 14px; text-decoration: none; color: var(--text); font-size: 0.88rem; font-weight: 500; transition: all 0.2s; }
+    .tool-item:hover { background: #eef2ff; color: var(--accent); }
+
+    /* PRIVACY */
+    .privacy-box { background: #eef2ff; border: 2px solid #c7d2fe; border-radius: 20px; padding: 28px; margin-bottom: 20px; }
+    .privacy-box h2 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; margin-bottom: 14px; color: var(--accent); }
+    .privacy-item { display: flex; gap: 12px; margin-bottom: 12px; font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+    .privacy-item:last-child { margin-bottom: 0; }
+
+    /* ADS DISCLOSURE */
+    .ads-box { background: #fffbf0; border: 2px solid #fde68a; border-radius: 20px; padding: 28px; margin-bottom: 20px; }
+    .ads-box h2 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; margin-bottom: 14px; color: #b8860b; }
+    .ads-box p { font-size: 0.88rem; color: var(--muted); line-height: 1.8; margin-bottom: 10px; }
+    .ads-box p:last-child { margin-bottom: 0; }
+
+    /* CONTACT CTA */
+    .contact-cta { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-radius: 20px; padding: 32px; text-align: center; margin-bottom: 20px; color: white; }
+    .contact-cta h2 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem; margin-bottom: 10px; }
+    .contact-cta p { font-size: 0.9rem; opacity: 0.9; margin-bottom: 20px; line-height: 1.6; }
+    .contact-link { display: inline-block; background: white; color: var(--accent); padding: 12px 28px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 0.95rem; }
+    .contact-link:hover { opacity: 0.9; }
+
+    footer { background: #1a1a2e; color: white; text-align: center; padding: 24px; margin-top: 40px; }
+    footer p { font-size: 0.84rem; opacity: 0.7; }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.82rem; }
+    .footer-links a:hover { color: white; }
+
+    @media (max-width: 600px) { .hero { padding: 36px 16px 24px; } .stats-grid { grid-template-columns: repeat(3,1fr); gap: 10px; } .stat-value { font-size: 1.2rem; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="back-btn">← BACK</a>
+    <a href="index.html" class="logo">Smart PDF<br>Kit</a>
+  </header>
+
+  <div class="hero">
+    <div class="hero-icon">👋</div>
+    <h1>About <em>SmartPDFKit</em></h1>
+    <p>We believe everyone deserves powerful PDF tools — completely free, no hidden charges, no signup required.</p>
+  </div>
+
+  <div class="ad-space">
+    <div class="ad-label">Advertisement</div>
+    <div class="ad-placeholder">Ad Space — Google AdSense</div>
+  </div>
+
+  <div class="content">
+
+    <div class="mission-box">
+      <h2>🎯 Our Mission</h2>
+      <p>SmartPDFKit was created with one simple goal — to make powerful PDF tools available to everyone, completely free of cost. We understand how frustrating it can be when you need to merge, split, compress or convert a PDF, but expensive software gets in the way.</p>
+      <p>Our platform is built for students, teachers, professionals, and everyday users who need quick, reliable PDF solutions. Whether you are sending a document over WhatsApp, preparing assignments, or managing office files — we have got you covered.</p>
+      <p>All our tools work directly in your browser. Your files are never uploaded to any server, which means your documents stay 100% private and secure at all times.</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">10+</div>
+        <div class="stat-label">Free PDF Tools</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">100%</div>
+        <div class="stat-label">Free Forever</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">0</div>
+        <div class="stat-label">Signup Needed</div>
+      </div>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>100% Private</h3>
+        <p>All processing happens in your browser. Files never uploaded to our servers.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Fast & Easy</h3>
+        <p>No complicated steps. Upload, choose settings, and download in seconds.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>All Devices</h3>
+        <p>Works on mobile, tablet and desktop. No app download needed.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🆓</div>
+        <h3>Always Free</h3>
+        <p>No subscriptions, no hidden fees, no watermarks. All tools free forever.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌐</div>
+        <h3>No Signup</h3>
+        <p>No account creation, no email required. Just open and start working.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✅</div>
+        <h3>High Quality</h3>
+        <p>Our tools preserve original quality. No quality loss, no corruption.</p>
+      </div>
+    </div>
+
+    <div class="ad-space" style="margin:0 0 20px;padding:0;">
+      <div class="ad-label">Advertisement</div>
+      <div class="ad-placeholder">Ad Space — Google AdSense</div>
+    </div>
+
+    <div class="tools-box">
+      <h2>🛠️ Our PDF Tools</h2>
+      <div class="tools-list">
+        <a href="merge.html" class="tool-item"><span>🔗</span><span>Merge PDF</span></a>
+        <a href="split.html" class="tool-item"><span>✂️</span><span>Split PDF</span></a>
+        <a href="compress.html" class="tool-item"><span>📦</span><span>Compress PDF</span></a>
+        <a href="rotate.html" class="tool-item"><span>🔄</span><span>Rotate PDF</span></a>
+        <a href="img-to-pdf.html" class="tool-item"><span>🖼️</span><span>Image to PDF</span></a>
+        <a href="pdf-to-img.html" class="tool-item"><span>📸</span><span>PDF to Image</span></a>
+        <a href="lock.html" class="tool-item"><span>🔒</span><span>Lock PDF</span></a>
+        <a href="unlock.html" class="tool-item"><span>🔓</span><span>Unlock PDF</span></a>
+        <a href="watermark.html" class="tool-item"><span>💧</span><span>Watermark PDF</span></a>
+        <a href="pdf-to-word.html" class="tool-item"><span>📝</span><span>PDF to Word</span></a>
+      </div>
+    </div>
+
+    <div class="privacy-box">
+      <h2>🔐 Your Privacy Matters</h2>
+      <div class="privacy-item"><span>✅</span><span>All PDF processing is done locally in your browser — no file is ever sent to our servers.</span></div>
+      <div class="privacy-item"><span>✅</span><span>We do not store, read, or access your PDF files at any point.</span></div>
+      <div class="privacy-item"><span>✅</span><span>We use Google AdSense to display advertisements. AdSense may use cookies to show relevant ads. You can manage preferences through your browser settings.</span></div>
+      <div class="privacy-item"><span>✅</span><span>We do not sell your personal data to any third party. Your privacy is our top priority.</span></div>
+    </div>
+
+    <div class="ads-box">
+      <h2>📢 Advertising Disclosure</h2>
+      <p>SmartPDFKit is a free service supported by Google AdSense advertisements. These ads help us keep all our tools completely free for everyone.</p>
+      <p>Google AdSense may use cookies and similar technologies to show you personalized advertisements based on your browsing activity. These are third-party cookies controlled by Google, not by SmartPDFKit.</p>
+      <p>If you wish to opt out of personalized advertising, you can do so through Google's Ad Settings at <strong>adssettings.google.com</strong>.</p>
+      <p>The presence of advertisements does not influence our content or tool recommendations in any way.</p>
+    </div>
+
+    <div class="contact-cta">
+      <h2>💬 Get in Touch</h2>
+      <p>Have a question, suggestion, or feedback? We would love to hear from you!</p>
+      <a href="contact.html" class="contact-link">📬 Contact Us</a>
+    </div>
+
+  </div>
+
+  <div class="ad-space" style="margin-bottom:40px;">
+    <div class="ad-label">Advertisement</div>
+    <div class="ad-placeholder">Ad Space — Google AdSense</div>
+  </div>
+
+  <footer>
+    <p>© 2026 SmartPDFKit — All tools are completely free.</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="contact.html">Contact</a>
+      <a href="disclaimer.html">Disclaimer</a>
+    </div>
+  </footer>
+
+</body>
+</html>

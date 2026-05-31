@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merge PDF Free - Combine PDF Files Online | SmartPDFKit</title>
+  <meta name="description" content="Merge multiple PDF files into one online for free. No signup needed. Fast and easy PDF merger tool by SmartPDFKit.">
+  <meta name="keywords" content="merge pdf, combine pdf, merge pdf free, pdf merger online, join pdf files, smartpdfkit">
+  <meta name="author" content="SmartPDFKit">
+  <meta name="robots" content="index, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #f0f4ff; --card: #ffffff; --accent: #4f46e5; --accent2: #7c3aed;
+      --text: #1a1a2e; --muted: #6b7280; --border: #e2e8f0;
+      --shadow: 0 4px 24px rgba(79,70,229,0.10); --green: #10b981;
+    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* HEADER */
+    header {
+      background: white;
+      border-bottom: 2px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(79,70,229,0.07);
+    }
+
+    /* BACK BUTTON — left side */
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      background: white;
+      padding: 8px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: 'Syne', sans-serif;
+      letter-spacing: 0.5px;
+      transition: all 0.2s;
+    }
+    .back-btn:hover { background: var(--accent); color: white; }
+
+    /* LOGO — right side */
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--accent);
+      text-decoration: none;
+      text-align: right;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .hero { text-align: center; padding: 40px 24px 20px; background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 100%); }
+    .hero-icon { font-size: 3rem; margin-bottom: 12px; }
+    .hero h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: 8px; }
+    .hero h1 em { font-style: normal; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { font-size: 0.95rem; color: var(--muted); max-width: 440px; margin: 0 auto; line-height: 1.6; }
+
+    .ad-space { max-width: 700px; margin: 20px auto; padding: 0 20px; text-align: center; }
+    .ad-label { font-size: 0.7rem; color: #bbb; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px; }
+    .ad-placeholder { background: #f8faff; border: 1px dashed #c7d2fe; border-radius: 8px; padding: 20px; font-size: 0.8rem; color: #bbb; min-height: 90px; display: flex; align-items: center; justify-content: center; }
+
+    .tool-wrapper { max-width: 700px; margin: 0 auto; padding: 10px 20px 60px; }
+
+    .upload-area { background: white; border: 2.5px dashed #c7d2fe; border-radius: 20px; padding: 40px 24px; text-align: center; margin-bottom: 20px; transition: all 0.2s; }
+    .upload-area.dragover { border-color: var(--accent); background: #eef2ff; }
+    .upload-area-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .upload-area h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 6px; }
+    .upload-area p { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; }
+    .choose-btn { display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; border: none; padding: 12px 28px; border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+
+    .file-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .file-item { background: white; border: 2px solid var(--border); border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
+    .file-num { background: var(--accent); color: white; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; }
+    .file-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .file-info { flex: 1; min-width: 0; }
+    .file-name { font-weight: 600; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .file-size { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .file-remove { background: #fef2f2; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 0.9rem; color: #ef4444; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .file-remove:hover { background: #fee2e2; }
+
+    .add-more-btn { width: 100%; background: white; border: 2px dashed #c7d2fe; color: var(--accent); padding: 12px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; margin-bottom: 20px; transition: all 0.2s; }
+    .add-more-btn:hover { background: #eef2ff; border-color: var(--accent); }
+
+    .status { text-align: center; font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; min-height: 24px; }
+    .status.success { color: var(--green); font-weight: 600; }
+    .status.error { color: #ef4444; font-weight: 600; }
+
+    .merge-btn { width: 100%; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; border: none; padding: 16px; border-radius: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; margin-bottom: 12px; transition: opacity 0.2s; }
+    .merge-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .merge-btn:not(:disabled):hover { opacity: 0.9; }
+
+    .download-btn { width: 100%; background: var(--green); color: white; border: none; padding: 16px; border-radius: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; margin-bottom: 20px; display: none; text-decoration: none; text-align: center; transition: opacity 0.2s; }
+    .download-btn:hover { opacity: 0.9; }
+
+    .info-box { background: white; border: 2px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+    .info-box h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 12px; }
+    .info-item { display: flex; gap: 10px; margin-bottom: 10px; font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+    .info-item:last-child { margin-bottom: 0; }
+
+    .howto { background: white; border: 2px solid var(--border); border-radius: 20px; padding: 24px; }
+    .howto h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 16px; }
+    .step { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
+    .step:last-child { margin-bottom: 0; }
+    .step-num { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; }
+    .step-text { font-size: 0.88rem; color: var(--muted); line-height: 1.5; padding-top: 4px; }
+
+    footer { background: #1a1a2e; color: white; text-align: center; padding: 24px; margin-top: 40px; }
+    footer p { font-size: 0.84rem; opacity: 0.7; }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.82rem; }
+    .footer-links a:hover { color: white; }
+
+    @media (max-width: 600px) { .hero { padding: 30px 16px 16px; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <!-- LEFT: BACK BUTTON -->
+    <a href="index.html" class="back-btn">← BACK</a>
+    <!-- RIGHT: LOGO -->
+    <a href="index.html" class="logo">Smart PDF<br>Kit</a>
+  </header>
+
+  <div class="hero">
+    <div class="hero-icon">🔗</div>
+    <h1>Merge <em>PDF Files</em></h1>
+    <p>Combine multiple PDF files into one. Fast, free, and no signup needed.</p>
+  </div>
+
+  <div class="ad-space">
+    <div class="ad-label">Advertisement</div>
+    <div class="ad-placeholder">Ad Space — Google AdSense</div>
+  </div>
+
+  <div class="tool-wrapper">
+
+    <input type="file" id="fileInput" accept="application/pdf" multiple style="display:none"
+      onchange="handleFiles(this.files); this.value='';">
+
+    <div class="upload-area" id="uploadArea"
+      ondragover="handleDragOver(event)"
+      ondragleave="handleDragLeave(event)"
+      ondrop="handleDrop(event)">
+      <div class="upload-area-icon">📂</div>
+      <h3>Drop PDF files here</h3>
+      <p>or click button below to choose files from your device</p>
+      <button class="choose-btn" onclick="document.getElementById('fileInput').click()">
+        📁 Choose PDF Files
+      </button>
+    </div>
+
+    <div id="fileListContainer" style="display:none;">
+      <div class="file-list" id="fileList"></div>
+      <button class="add-more-btn" onclick="document.getElementById('fileInput').click()">
+        ➕ Add More PDF Files
+      </button>
+    </div>
+
+    <div class="status" id="status"></div>
+
+    <button class="merge-btn" id="mergeBtn" onclick="mergePDFs()" disabled>
+      🔗 Merge PDFs into One
+    </button>
+
+    <a class="download-btn" id="downloadBtn">
+      ⬇️ Download Merged PDF
+    </a>
+
+    <div class="info-box">
+      <h3>ℹ️ About Merge PDF</h3>
+      <div class="info-item"><span>🔒</span><span>Your files are processed in your browser — never uploaded to any server. 100% private.</span></div>
+      <div class="info-item"><span>📄</span><span>Merge 2 or more PDF files. The order in the list is the order they will be merged.</span></div>
+      <div class="info-item"><span>⚡</span><span>Processing happens instantly on your device. No waiting needed after page loads.</span></div>
+      <div class="info-item"><span>✅</span><span>All content — text, images, formatting — is preserved perfectly in the merged PDF.</span></div>
+    </div>
+
+    <div class="howto">
+      <h3>How to Merge PDF</h3>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">Click "Choose PDF Files" and select 2 or more PDF files from your device.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">Your files will appear in a list. Remove any file if not needed. Add more if required.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">Click "Merge PDFs into One" — all files will be combined in order.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-text">Click "Download Merged PDF" to save the final file to your device.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="ad-space" style="margin-bottom:40px;">
+    <div class="ad-label">Advertisement</div>
+    <div class="ad-placeholder">Ad Space — Google AdSense</div>
+  </div>
+
+  <footer>
+    <p>© 2026 SmartPDFKit — All tools are completely free.</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="disclaimer.html">Disclaimer</a>
+    </div>
+  </footer>
+
+  <script>
+    let selectedFiles = [];
+
+    function handleFiles(files) {
+      for (let f of files) {
+        if (f.type === 'application/pdf') selectedFiles.push(f);
+      }
+      renderFileList();
+    }
+
+    function renderFileList() {
+      const list = document.getElementById('fileList');
+      const container = document.getElementById('fileListContainer');
+      list.innerHTML = '';
+      selectedFiles.forEach((f, i) => {
+        const size = f.size > 1024*1024 ? (f.size/1024/1024).toFixed(1)+' MB' : (f.size/1024).toFixed(1)+' KB';
+        list.innerHTML += `
+          <div class="file-item">
+            <div class="file-num">${i+1}</div>
+            <div class="file-icon">📄</div>
+            <div class="file-info">
+              <div class="file-name">${f.name}</div>
+              <div class="file-size">${size}</div>
+            </div>
+            <button class="file-remove" onclick="removeFile(${i})">✕</button>
+          </div>`;
+      });
+      container.style.display = selectedFiles.length > 0 ? 'block' : 'none';
+      document.getElementById('mergeBtn').disabled = selectedFiles.length < 2;
+      document.getElementById('downloadBtn').style.display = 'none';
+      const status = document.getElementById('status');
+      if (selectedFiles.length === 1) {
+        status.textContent = '1 file selected — add at least 1 more to merge';
+        status.className = 'status';
+      } else if (selectedFiles.length >= 2) {
+        status.textContent = selectedFiles.length + ' files ready to merge!';
+        status.className = 'status success';
+      } else {
+        status.textContent = '';
+        status.className = 'status';
+      }
+    }
+
+    function removeFile(index) {
+      selectedFiles.splice(index, 1);
+      renderFileList();
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      document.getElementById('uploadArea').classList.add('dragover');
+    }
+    function handleDragLeave() {
+      document.getElementById('uploadArea').classList.remove('dragover');
+    }
+    function handleDrop(e) {
+      e.preventDefault();
+      document.getElementById('uploadArea').classList.remove('dragover');
+      handleFiles(e.dataTransfer.files);
+    }
+
+    async function mergePDFs() {
+      const btn = document.getElementById('mergeBtn');
+      const status = document.getElementById('status');
+      btn.disabled = true;
+      btn.textContent = '⏳ Merging... Please wait';
+      status.textContent = 'Processing files...';
+      status.className = 'status';
+      try {
+        const { PDFDocument } = PDFLib;
+        const mergedPdf = await PDFDocument.create();
+        for (let i = 0; i < selectedFiles.length; i++) {
+          status.textContent = 'Processing file ' + (i+1) + ' of ' + selectedFiles.length + '...';
+          const arrayBuffer = await selectedFiles[i].arrayBuffer();
+          const pdf = await PDFDocument.load(arrayBuffer);
+          const pages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+          pages.forEach(page => mergedPdf.addPage(page));
+        }
+        const mergedBytes = await mergedPdf.save();
+        const blob = new Blob([mergedBytes], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const dlBtn = document.getElementById('downloadBtn');
+        dlBtn.href = url;
+        dlBtn.download = 'merged-smartpdfkit.pdf';
+        dlBtn.style.display = 'block';
+        status.textContent = '✅ Merged! ' + selectedFiles.length + ' files combined. Download below.';
+        status.className = 'status success';
+      } catch (err) {
+        status.textContent = '❌ Error merging. Please check your files and try again.';
+        status.className = 'status error';
+      }
+      btn.disabled = false;
+      btn.textContent = '🔗 Merge PDFs into One';
+    }
+  </script>
+
+</body>
+</html>

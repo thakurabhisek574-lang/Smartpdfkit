@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF to Image Free - Convert PDF Pages to JPG PNG | SmartPDFKit</title>
+  <meta name="description" content="Convert PDF pages to JPG or PNG images online for free. Download all pages or individual pages. No signup needed. SmartPDFKit.">
+  <meta name="keywords" content="pdf to image, pdf to jpg, pdf to png, convert pdf to image free, pdf page to image, smartpdfkit">
+  <meta name="author" content="SmartPDFKit">
+  <meta name="robots" content="index, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #faf5ff; --card: #ffffff; --accent: #8b5cf6; --accent2: #7c3aed;
+      --text: #1a1a2e; --muted: #6b7280; --border: #e2e8f0;
+      --shadow: 0 4px 24px rgba(139,92,246,0.10); --green: #10b981;
+    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    header { background: white; border-bottom: 2px solid var(--border); padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(139,92,246,0.07); }
+    .back-btn { display: flex; align-items: center; gap: 6px; border: 2px solid #4f46e5; color: #4f46e5; background: white; padding: 8px 16px; border-radius: 10px; text-decoration: none; font-size: 0.88rem; font-weight: 700; font-family: 'Syne', sans-serif; transition: all 0.2s; }
+    .back-btn:hover { background: #4f46e5; color: white; }
+    .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: #4f46e5; text-decoration: none; text-align: right; line-height: 1.2; text-transform: uppercase; }
+
+    .hero { text-align: center; padding: 40px 24px 20px; background: linear-gradient(180deg, #f5f3ff 0%, var(--bg) 100%); }
+    .hero-icon { font-size: 3rem; margin-bottom: 12px; }
+    .hero h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: 8px; }
+    .hero h1 em { font-style: normal; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { font-size: 0.95rem; color: var(--muted); max-width: 440px; margin: 0 auto; line-height: 1.6; }
+
+    .ad-space { max-width: 700px; margin: 20px auto; padding: 0 20px; text-align: center; }
+    .ad-label { font-size: 0.7rem; color: #bbb; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px; }
+    .ad-placeholder { background: #f8faff; border: 1px dashed #ddd6fe; border-radius: 8px; padding: 20px; font-size: 0.8rem; color: #bbb; min-height: 90px; display: flex; align-items: center; justify-content: center; }
+
+    .tool-wrapper { max-width: 700px; margin: 0 auto; padding: 10px 20px 60px; }
+
+    .upload-area { background: white; border: 2.5px dashed #ddd6fe; border-radius: 20px; padding: 40px 24px; text-align: center; margin-bottom: 20px; transition: all 0.2s; }
+    .upload-area.dragover { border-color: var(--accent); background: #f5f3ff; }
+    .upload-area-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .upload-area h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 6px; }
+    .upload-area p { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; }
+    .choose-btn { display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; border: none; padding: 12px 28px; border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+
+    .options-box { background: white; border: 2px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+    .options-box h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 14px; }
+    .opt-label { font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
+    .options-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .options-row:last-child { margin-bottom: 0; }
+    .opt-btn { background: #f5f2ee; border: 2px solid var(--border); color: var(--text); padding: 8px 16px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+    .opt-btn.active { background: #f5f3ff; border-color: var(--accent); color: var(--accent); }
+
+    .status { text-align: center; font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; min-height: 24px; }
+    .status.success { color: var(--green); font-weight: 600; }
+    .status.error { color: #ef4444; font-weight: 600; }
+
+    .convert-btn { width: 100%; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; border: none; padding: 16px; border-radius: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; margin-bottom: 20px; transition: opacity 0.2s; }
+    .convert-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .convert-btn:not(:disabled):hover { opacity: 0.9; }
+
+    .pages-section { display: none; margin-bottom: 20px; }
+    .pages-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+    .pages-top h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; }
+    .download-all-btn { background: var(--green); color: white; border: none; padding: 10px 20px; border-radius: 10px; font-size: 0.88rem; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+    .download-all-btn:hover { opacity: 0.9; }
+
+    .pages-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+    .page-card { background: white; border: 2px solid var(--border); border-radius: 16px; overflow: hidden; transition: all 0.2s; }
+    .page-card:hover { box-shadow: var(--shadow); border-color: var(--accent); }
+    .page-img-wrap { background: #f5f2ee; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .page-img-wrap img { width: 100%; display: block; }
+    .page-card-footer { padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; }
+    .page-num-label { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+    .dl-single-btn { background: var(--accent); color: white; border: none; padding: 6px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+    .dl-single-btn:hover { opacity: 0.85; }
+
+    .info-box { background: white; border: 2px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+    .info-box h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 12px; }
+    .info-item { display: flex; gap: 10px; margin-bottom: 10px; font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+    .info-item:last-child { margin-bottom: 0; }
+
+    .howto { background: white; border: 2px solid var(--border); border-radius: 20px; padding: 24px; }
+    .howto h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 16px; }
+    .step { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
+    .step:last-child { margin-bottom: 0; }
+    .step-num { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; }
+    .step-text { font-size: 0.88rem; color: var(--muted); line-height: 1.5; padding-top: 4px; }
+
+    footer { background: #1a1a2e; color: white; text-align: center; padding: 24px; margin-top: 40px; }
+    footer p { font-size: 0.84rem; opacity: 0.7; }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.82rem; }
+    .footer-links a:hover { color: white; }
+
+    @media (max-width: 600px) { .hero { padding: 30px 16px 16px; } .pages-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="back-btn">← BACK</a>
+    <a href="index.html" class="logo">Smart PDF<br>Kit</a>
+  </header>
+
+  <div class="hero">
+    <div class="hero-icon">📸</div>
+    <h1>PDF to <em>Image</em></h1>
+    <p>Convert every PDF page into an image. Download all at once or pick individual pages.</p>
+  </div>
+
+  <div class="ad-space">
+    <div class="ad-label">Advertisement</div>
+    <div class="ad-placeholder">Ad Space — Google AdSense</div>
+  </div>
+
+  <div class="tool-wrapper">
+
+    <input type="file" id="fileInput" accept="application/pdf" style="display:none"
+      onchange="loadPDF(this.files[0]); this.value='';">
+
+    <div class="upload-area" id="uploadArea"
+      ondragover="handleDragOver(event)"
+      ondragleave="handleDragLeave(event)"
+      ondrop="handleDrop(event)">
+      <div class="upload-area-icon">📂</div>
+      <h3>Drop PDF file here</h3>
+      <p>or click button below to choose your PDF</p>
+      <button class="choose-btn" onclick="document.getElementById('fileInput').click()">
+        📁 Choose PDF File
+      </button>
+    </div>
+
+    <div class="options-box" id="optionsBox" style="display:none;">
+      <h3>⚙️ Settings</h3>
+      <div class="opt-label">Image Format</div>
+      <div class="options-row">
+        <button class="opt-btn active" onclick="setFormat('jpeg')" id="fmt-jpeg">JPG</button>
+        <button class="opt-btn" onclick="setFormat('png')" id="fmt-png">PNG</button>
+      </div>
+      <div class="opt-label">Image Quality</div>
+      <div class="options-row">
+        <button class="opt-btn" onclick="setQuality('low')" id="q-low">Low</button>
+        <button class="opt-btn active" onclick="setQuality('medium')" id="q-medium">Medium</button>
+        <button class="opt-btn" onclick="setQuality('high')" id="q-high">High</button>
+      </div>
+    </div>
+
+    <div class="status" id="status"></div>
+
+    <button class="convert-btn" id="convertBtn" onclick="convertToImages()" disabled>
+      📸 Convert to Images
+    </button>
+
+    <div class="pages-section" id="pagesSection">
+      <div class="pages-top">
+        <h3 id="pagesTitle">Converted Pages</h3>
+        <button class="download-all-btn" onclick="downloadAll()">⬇️ Download All</button>
+      </div>
+      <div class="pages-grid" id="pagesGrid"></div>
+    </div>
+
+    <div class="info-box">
+      <h3>ℹ️ About PDF to Image</h3>
+      <div class="info-item"><span>🔒</span><span>Your PDF is processed in your browser — never uploaded to any server. 100% private.</span></div>
+      <div class="info-item"><span>🖼️</span><span>JPG gives smaller file size. PNG gives better quality with transparency support.</span></div>
+      <div class="info-item"><span>⬇️</span><span>Download individual pages by clicking each page's download button, or download all at once.</span></div>
+      <div class="info-item"><span>📱</span><span>Converted images can be used in WhatsApp, presentations, social media and more.</span></div>
+    </div>
+
+    <div class="howto">
+      <h3>How to Convert PDF to Image</h3>
+      <div class="step"><div class="step-num">1</div><div class="step-text">Click "Choose PDF File" and select your PDF.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">Choose image format — JPG or PNG, and quality level.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Click "Convert to Images" — all pages will appear as preview.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">Download any single page or click "Download All" for all pages.</div></div>
+    </div>
+
+  </div>
+
+  <div class="ad-space" style="margin-bottom:40px;">
+    <div class="ad-label">Advertisement</div>
+    <div class="ad-placeholder">Ad Space — Google AdSense</div>
+  </div>
+
+  <footer>
+    <p>© 2026 SmartPDFKit — All tools are completely free.</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="disclaimer.html">Disclaimer</a>
+    </div>
+  </footer>
+
+  <script>
+    let pdfDoc = null;
+    let imageFormat = 'jpeg';
+    let imageQuality = 'medium';
+    let convertedImages = [];
+    const qualityScale = { low: 1.0, medium: 1.5, high: 2.0 };
+    const qualityValue = { low: 0.7, medium: 0.85, high: 1.0 };
+
+    function setFormat(fmt) {
+      imageFormat = fmt;
+      document.querySelectorAll('[id^="fmt-"]').forEach(b => b.classList.remove('active'));
+      document.getElementById('fmt-' + fmt).classList.add('active');
+    }
+
+    function setQuality(q) {
+      imageQuality = q;
+      document.querySelectorAll('[id^="q-"]').forEach(b => b.classList.remove('active'));
+      document.getElementById('q-' + q).classList.add('active');
+    }
+
+    function handleDragOver(e) { e.preventDefault(); document.getElementById('uploadArea').classList.add('dragover'); }
+    function handleDragLeave() { document.getElementById('uploadArea').classList.remove('dragover'); }
+    function handleDrop(e) {
+      e.preventDefault();
+      document.getElementById('uploadArea').classList.remove('dragover');
+      const f = e.dataTransfer.files[0];
+      if (f && f.type === 'application/pdf') loadPDF(f);
+    }
+
+    async function loadPDF(file) {
+      const status = document.getElementById('status');
+      status.textContent = '⏳ Loading PDF...';
+      status.className = 'status';
+      try {
+        if (typeof pdfjsLib === 'undefined') {
+          const script = document.createElement('script');
+          script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+          document.head.appendChild(script);
+          await new Promise(r => script.onload = r);
+        }
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        const arrayBuffer = await file.arrayBuffer();
+        pdfDoc = await pdfjsLib.getDocument({ data: new Uint8Array(arrayBuffer) }).promise;
+        document.getElementById('optionsBox').style.display = 'block';
+        document.getElementById('convertBtn').disabled = false;
+        document.getElementById('pagesSection').style.display = 'none';
+        convertedImages = [];
+        status.textContent = '✅ PDF loaded — ' + pdfDoc.numPages + ' pages. Choose settings and convert!';
+        status.className = 'status success';
+      } catch (err) {
+        status.textContent = '❌ Error loading PDF. Please try again.';
+        status.className = 'status error';
+      }
+    }
+
+    async function convertToImages() {
+      if (!pdfDoc) return;
+      const btn = document.getElementById('convertBtn');
+      const status = document.getElementById('status');
+      btn.disabled = true;
+      btn.textContent = '⏳ Converting...';
+      convertedImages = [];
+      document.getElementById('pagesGrid').innerHTML = '';
+      document.getElementById('pagesSection').style.display = 'none';
+
+      const totalPages = pdfDoc.numPages;
+      const scale = qualityScale[imageQuality];
+      const mimeType = 'image/' + imageFormat;
+      const ext = imageFormat === 'jpeg' ? 'jpg' : 'png';
+      const q = imageFormat === 'jpeg' ? qualityValue[imageQuality] : undefined;
+
+      try {
+        for (let i = 1; i <= totalPages; i++) {
+          status.textContent = 'Converting page ' + i + ' of ' + totalPages + '...';
+          const page = await pdfDoc.getPage(i);
+          const viewport = page.getViewport({ scale });
+          const canvas = document.createElement('canvas');
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+          const dataUrl = q !== undefined ? canvas.toDataURL(mimeType, q) : canvas.toDataURL(mimeType);
+          convertedImages.push({ dataUrl, ext, pageNum: i });
+
+          const card = document.createElement('div');
+          card.className = 'page-card';
+          card.innerHTML = `
+            <div class="page-img-wrap">
+              <img src="${dataUrl}" alt="Page ${i}">
+            </div>
+            <div class="page-card-footer">
+              <span class="page-num-label">Page ${i}</span>
+              <button class="dl-single-btn" onclick="downloadSingle(${i-1})">⬇️</button>
+            </div>`;
+          document.getElementById('pagesGrid').appendChild(card);
+        }
+
+        document.getElementById('pagesSection').style.display = 'block';
+        document.getElementById('pagesTitle').textContent = totalPages + ' Pages Converted';
+        status.textContent = '✅ All ' + totalPages + ' pages converted! Download below.';
+        status.className = 'status success';
+
+      } catch (err) {
+        status.textContent = '❌ Error converting. Please try again.';
+        status.className = 'status error';
+      }
+
+      btn.disabled = false;
+      btn.textContent = '📸 Convert to Images';
+    }
+
+    function downloadSingle(index) {
+      const { dataUrl, ext, pageNum } = convertedImages[index];
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = 'page-' + pageNum + '-smartpdfkit.' + ext;
+      a.click();
+    }
+
+    function downloadAll() {
+      convertedImages.forEach((img, i) => {
+        setTimeout(() => {
+          const a = document.createElement('a');
+          a.href = img.dataUrl;
+          a.download = 'page-' + img.pageNum + '-smartpdfkit.' + img.ext;
+          a.click();
+        }, i * 300);
+      });
+    }
+  </script>
+</body>
+</html>

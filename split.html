@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Split PDF Free - Extract Pages | SmartPDFKit</title>
+  <meta name="description" content="Split PDF and extract specific pages online for free. Select any pages you want and download. No signup needed. SmartPDFKit.">
+  <meta name="keywords" content="split pdf, extract pdf pages, split pdf free, pdf splitter online, smartpdfkit">
+  <meta name="author" content="SmartPDFKit">
+  <meta name="robots" content="index, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #f0f4ff; --card: #ffffff; --accent: #3b82f6; --accent2: #6366f1;
+      --text: #1a1a2e; --muted: #6b7280; --border: #e2e8f0;
+      --shadow: 0 4px 24px rgba(59,130,246,0.10); --green: #10b981;
+    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    header { background: white; border-bottom: 2px solid var(--border); padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(59,130,246,0.07); }
+    .back-btn { display: flex; align-items: center; gap: 6px; border: 2px solid var(--accent); color: var(--accent); background: white; padding: 8px 16px; border-radius: 10px; text-decoration: none; font-size: 0.88rem; font-weight: 700; font-family: 'Syne', sans-serif; transition: all 0.2s; }
+    .back-btn:hover { background: var(--accent); color: white; }
+    .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: #4f46e5; text-decoration: none; text-align: right; line-height: 1.2; text-transform: uppercase; }
+
+    .hero { text-align: center; padding: 40px 24px 20px; background: linear-gradient(180deg, #eff6ff 0%, var(--bg) 100%); }
+    .hero-icon { font-size: 3rem; margin-bottom: 12px; }
+    .hero h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: 8px; }
+    .hero h1 em { font-style: normal; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { font-size: 0.95rem; color: var(--muted); max-width: 440px; margin: 0 auto; line-height: 1.6; }
+
+    .ad-space { max-width: 700px; margin: 20px auto; padding: 0 20px; text-align: center; }
+    .ad-label { font-size: 0.7rem; color: #bbb; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px; }
+    .ad-placeholder { background: #f8faff; border: 1px dashed #bfdbfe; border-radius: 8px; padding: 20px; font-size: 0.8rem; color: #bbb; min-height: 90px; display: flex; align-items: center; justify-content: center; }
+
+    .tool-wrapper { max-width: 700px; margin: 0 auto; padding: 10px 20px 60px; }
+
+    .upload-area { background: white; border: 2.5px dashed #bfdbfe; border-radius: 20px; padding: 40px 24px; text-align: center; margin-bottom: 20px; transition: all 0.2s; }
+    .upload-area.dragover { border-color: var(--accent); background: #eff6ff; }
+    .upload-area-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .upload-area h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 6px; }
+    .upload-area p { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; }
+    .choose-btn { display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; border: none; padding: 12px 28px; border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+
+    .status { text-align: center; font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; min-height: 24px; }
+    .status.success { color: var(--green); font-weight: 600; }
+    .status.error { color: #ef4444; font-weight: 600; }
+
+    .pages-box { background: white; border: 2px solid var(--border); border-radius: 20px; padding: 20px; margin-bottom: 16px; display: none; }
+    .pages-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+    .pages-top h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; }
+    .sel-btns { display: flex; gap: 8px; }
+    .sel-btn { background: #f0f4ff; border: 2px solid var(--border); padding: 6px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; color: var(--text); }
+    .sel-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .pages-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 10px; }
+    .page-card { background: #f8faff; border: 2.5px solid var(--border); border-radius: 12px; padding: 8px 6px; text-align: center; cursor: pointer; transition: all 0.15s; position: relative; }
+    .page-card:hover { border-color: var(--accent); }
+    .page-card.selected { border-color: var(--accent); background: #eff6ff; }
+    .page-card.selected::after { content: '✓'; position: absolute; top: 3px; right: 5px; background: var(--accent); color: white; width: 16px; height: 16px; border-radius: 50%; font-size: 0.6rem; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+    .page-thumb { width: 100%; aspect-ratio: 3/4; background: #e2e8f0; border-radius: 6px; margin-bottom: 5px; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 1.2rem; }
+    .page-thumb canvas { width: 100% !important; height: auto !important; }
+    .page-num { font-size: 0.72rem; font-weight: 600; color: var(--muted); }
+    .page-card.selected .page-num { color: var(--accent); }
+
+    .selected-info { background: #eff6ff; border: 2px solid #bfdbfe; border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; font-size: 0.86rem; color: var(--accent); font-weight: 600; text-align: center; display: none; }
+
+    .split-btn { width: 100%; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; border: none; padding: 16px; border-radius: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; margin-bottom: 12px; transition: opacity 0.2s; }
+    .split-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .split-btn:not(:disabled):hover { opacity: 0.9; }
+
+    .download-btn { width: 100%; background: var(--green); color: white; border: none; padding: 16px; border-radius: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; margin-bottom: 20px; display: none; text-decoration: none; text-align: center; }
+    .download-btn:hover { opacity: 0.9; }
+
+    .info-box { background: white; border: 2px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+    .info-box h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 12px; }
+    .info-item { display: flex; gap: 10px; margin-bottom: 10px; font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+    .info-item:last-child { margin-bottom: 0; }
+
+    .howto { background: white; border: 2px solid var(--border); border-radius: 20px; padding: 24px; }
+    .howto h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 16px; }
+    .step { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
+    .step:last-child { margin-bottom: 0; }
+    .step-num { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; }
+    .step-text { font-size: 0.88rem; color: var(--muted); line-height: 1.5; padding-top: 4px; }
+
+    footer { background: #1a1a2e; color: white; text-align: center; padding: 24px; margin-top: 40px; }
+    footer p { font-size: 0.84rem; opacity: 0.7; }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.82rem; }
+    .footer-links a:hover { color: white; }
+
+    @media (max-width: 600px) { .hero { padding: 30px 16px 16px; } .pages-grid { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="back-btn">← BACK</a>
+    <a href="index.html" class="logo">Smart PDF<br>Kit</a>
+  </header>
+
+  <div class="hero">
+    <div class="hero-icon">✂️</div>
+    <h1>Split <em>PDF File</em></h1>
+    <p>Select any pages you want and download them as a new PDF. Free and easy!</p>
+  </div>
+
+  <div class="ad-space">
+    <div class="ad-label">Advertisement</div>
+    <div class="ad-placeholder">Ad Space — Google AdSense</div>
+  </div>
+
+  <div class="tool-wrapper">
+
+    <input type="file" id="fileInput" accept="application/pdf" style="display:none"
+      onchange="loadPDF(this.files[0]); this.value='';">
+
+    <div class="upload-area" id="uploadArea"
+      ondragover="handleDragOver(event)"
+      ondragleave="handleDragLeave(event)"
+      ondrop="handleDrop(event)">
+      <div class="upload-area-icon">📂</div>
+      <h3>Drop PDF file here</h3>
+      <p>or click button below to choose your PDF file</p>
+      <button class="choose-btn" onclick="document.getElementById('fileInput').click()">
+        📁 Choose PDF File
+      </button>
+    </div>
+
+    <div class="status" id="status"></div>
+
+    <div class="pages-box" id="pagesBox">
+      <div class="pages-top">
+        <h3 id="pagesTitle">Select Pages</h3>
+        <div class="sel-btns">
+          <button class="sel-btn" onclick="selectAll()">Select All</button>
+          <button class="sel-btn" onclick="deselectAll()">Deselect All</button>
+        </div>
+      </div>
+      <div class="pages-grid" id="pagesGrid"></div>
+    </div>
+
+    <div class="selected-info" id="selectedInfo"></div>
+
+    <button class="split-btn" id="splitBtn" onclick="splitPDF()" disabled>
+      ✂️ Download Selected Pages
+    </button>
+
+    <a class="download-btn" id="downloadBtn">⬇️ Download PDF</a>
+
+    <div class="info-box">
+      <h3>ℹ️ About Split PDF</h3>
+      <div class="info-item"><span>🔒</span><span>Your PDF is processed in your browser — never uploaded to any server. 100% private.</span></div>
+      <div class="info-item"><span>📄</span><span>Select 1 or more pages. Blue border means page is selected.</span></div>
+      <div class="info-item"><span>⚡</span><span>Download only the pages you need — saves space and time.</span></div>
+      <div class="info-item"><span>✅</span><span>All content is preserved — text, images, formatting stays intact.</span></div>
+    </div>
+
+    <div class="howto">
+      <h3>How to Split PDF</h3>
+      <div class="step"><div class="step-num">1</div><div class="step-text">Click "Choose PDF File" and select your PDF.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text">All pages will appear as thumbnails. Tap any page to select it.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text">Select 1 or more pages — blue border means selected.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text">Click "Download Selected Pages" to get your new PDF.</div></div>
+    </div>
+
+  </div>
+
+  <div class="ad-space" style="margin-bottom:40px;">
+    <div class="ad-label">Advertisement</div>
+    <div class="ad-placeholder">Ad Space — Google AdSense</div>
+  </div>
+
+  <footer>
+    <p>© 2026 SmartPDFKit — All tools are completely free.</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="disclaimer.html">Disclaimer</a>
+    </div>
+  </footer>
+
+  <script>
+    let pdfDoc = null;
+    let selectedPages = new Set();
+    let totalPages = 0;
+    let originalFile = null;
+
+    function handleDragOver(e) { e.preventDefault(); document.getElementById('uploadArea').classList.add('dragover'); }
+    function handleDragLeave() { document.getElementById('uploadArea').classList.remove('dragover'); }
+    function handleDrop(e) {
+      e.preventDefault();
+      document.getElementById('uploadArea').classList.remove('dragover');
+      const f = e.dataTransfer.files[0];
+      if (f && f.type === 'application/pdf') loadPDF(f);
+    }
+
+    async function loadPDF(file) {
+      if (!file) return;
+      originalFile = file;
+      selectedPages.clear();
+      const status = document.getElementById('status');
+      status.textContent = '⏳ Loading PDF...';
+      status.className = 'status';
+      document.getElementById('pagesBox').style.display = 'none';
+      document.getElementById('downloadBtn').style.display = 'none';
+      document.getElementById('splitBtn').disabled = true;
+      document.getElementById('selectedInfo').style.display = 'none';
+
+      try {
+        if (typeof pdfjsLib === 'undefined') {
+          const script = document.createElement('script');
+          script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+          document.head.appendChild(script);
+          await new Promise(r => script.onload = r);
+        }
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        const arrayBuffer = await file.arrayBuffer();
+        pdfDoc = await pdfjsLib.getDocument({ data: new Uint8Array(arrayBuffer) }).promise;
+        totalPages = pdfDoc.numPages;
+        document.getElementById('pagesTitle').textContent = 'Select Pages (' + totalPages + ' total)';
+        document.getElementById('pagesBox').style.display = 'block';
+        status.textContent = '✅ PDF loaded — ' + totalPages + ' pages. Select pages below.';
+        status.className = 'status success';
+        renderThumbnails();
+      } catch(err) {
+        status.textContent = '❌ Error loading PDF. Please try again.';
+        status.className = 'status error';
+      }
+    }
+
+    function renderThumbnails() {
+      const grid = document.getElementById('pagesGrid');
+      grid.innerHTML = '';
+      for (let i = 1; i <= totalPages; i++) {
+        const card = document.createElement('div');
+        card.className = 'page-card';
+        card.id = 'page-' + i;
+        card.onclick = () => togglePage(i);
+        card.innerHTML = `<div class="page-thumb" id="thumb-${i}">📄</div><div class="page-num">Page ${i}</div>`;
+        grid.appendChild(card);
+        renderThumb(i);
+      }
+    }
+
+    async function renderThumb(pageNum) {
+      try {
+        const page = await pdfDoc.getPage(pageNum);
+        const viewport = page.getViewport({ scale: 0.4 });
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+        const thumb = document.getElementById('thumb-' + pageNum);
+        if (thumb) { thumb.innerHTML = ''; canvas.style.width = '100%'; canvas.style.height = 'auto'; thumb.appendChild(canvas); }
+      } catch(e) {}
+    }
+
+    function togglePage(num) {
+      if (selectedPages.has(num)) { selectedPages.delete(num); document.getElementById('page-' + num).classList.remove('selected'); }
+      else { selectedPages.add(num); document.getElementById('page-' + num).classList.add('selected'); }
+      updateInfo();
+    }
+
+    function selectAll() {
+      for (let i = 1; i <= totalPages; i++) { selectedPages.add(i); document.getElementById('page-' + i).classList.add('selected'); }
+      updateInfo();
+    }
+
+    function deselectAll() {
+      selectedPages.clear();
+      for (let i = 1; i <= totalPages; i++) { const c = document.getElementById('page-' + i); if (c) c.classList.remove('selected'); }
+      updateInfo();
+    }
+
+    function updateInfo() {
+      const info = document.getElementById('selectedInfo');
+      const btn = document.getElementById('splitBtn');
+      const count = selectedPages.size;
+      if (count > 0) {
+        const sorted = [...selectedPages].sort((a,b) => a-b);
+        info.textContent = count + ' page(s) selected: Page ' + sorted.join(', ');
+        info.style.display = 'block';
+        btn.disabled = false;
+      } else {
+        info.style.display = 'none';
+        btn.disabled = true;
+      }
+      document.getElementById('downloadBtn').style.display = 'none';
+    }
+
+    async function splitPDF() {
+      const btn = document.getElementById('splitBtn');
+      const status = document.getElementById('status');
+      btn.disabled = true;
+      btn.textContent = '⏳ Processing...';
+      try {
+        const { PDFDocument } = PDFLib;
+        const arrayBuffer = await originalFile.arrayBuffer();
+        const srcPdf = await PDFDocument.load(arrayBuffer);
+        const newPdf = await PDFDocument.create();
+        const sorted = [...selectedPages].sort((a,b) => a-b);
+        const pages = await newPdf.copyPages(srcPdf, sorted.map(p => p-1));
+        pages.forEach(p => newPdf.addPage(p));
+        const bytes = await newPdf.save();
+        const blob = new Blob([bytes], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const dlBtn = document.getElementById('downloadBtn');
+        dlBtn.href = url;
+        dlBtn.download = 'split-smartpdfkit.pdf';
+        dlBtn.style.display = 'block';
+        status.textContent = '✅ Done! ' + sorted.length + ' page(s) ready. Download below.';
+        status.className = 'status success';
+      } catch(err) {
+        status.textContent = '❌ Error. Please try again.';
+        status.className = 'status error';
+      }
+      btn.disabled = false;
+      btn.textContent = '✂️ Download Selected Pages';
+    }
+  </script>
+</body>
+</html>
